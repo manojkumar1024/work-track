@@ -1,0 +1,117 @@
+<section class="p-2 d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="register-style p-4 rounded-4">
+        <h3 class="text-center my-5">Register</h3>
+
+        <form [formGroup]="registerForm" novalidate>
+            <div class="d-flex flex-column gap-3">
+                <div>
+                    <label for="fullName" class="mb-1 fw-medium">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" id="fullName" formControlName="fullName" placeholder="Enter Full Name"
+                        class="w-100 rounded-4 p-3" />
+                    @if (showError('fullName')) {
+                    <small class="text-danger d-block">Enter a valid name (Alphabets only).</small>
+                    }
+                </div>
+
+                <div>
+                    <label for="emailId" class="mb-1 fw-medium">
+                        Email <span class="text-danger">*</span>
+                    </label>
+                    <input type="email" id="emailId" formControlName="email" placeholder="Enter Email"
+                        class="w-100 rounded-4 p-3" />
+                    @if (showError('email')) {
+                    <small class="text-danger d-block">
+                        @if (registerForm.get('email')?.hasError('emailTaken')) {
+                        This email is already registered.
+                        } @else if (registerForm.get('email')?.hasError('whitespace')) {
+                        Email cannot contain spaces.
+                        } @else {
+                        Enter a valid email address.
+                        }
+                    </small>
+                    }
+                </div>
+
+                <div>
+                    <label for="password" class="mb-1 fw-medium">
+                        Password <span class="text-danger">*</span>
+                    </label>
+                    <p-password formControlName="password" inputId="password" [toggleMask]="true" [feedback]="false"
+                        fluid>
+                        <ng-template #maskicon>
+                            <i class="pi pi-eye-slash"></i>
+                        </ng-template>
+                        <ng-template #unmaskicon>
+                            <i class="pi pi-eye"></i>
+                        </ng-template>
+                    </p-password>
+                    @if (showError('password')) {
+                    <small class="text-danger d-block">
+                        Use 8–12 characters with an uppercase letter, a number and a symbol.
+                    </small>
+                    }
+                </div>
+
+                <div>
+                    <label for="organizationName" class="mb-1 fw-medium">
+                        Organization Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" id="organizationName" formControlName="organizationName"
+                        placeholder="Enter Organization Name" class="w-100 rounded-4 p-3" />
+                    @if (showError('organizationName')) {
+                    <small class="text-danger d-block">Enter a valid organization name (Alphanumaric).</small>
+                    }
+                </div>
+
+                <div>
+                    <label for="phoneNumber" class="mb-1 fw-medium">
+                        Phone Number <span class="text-danger">*</span>
+                    </label>
+                    <div class="d-flex align-items-center gap-3">
+                        <p-select formControlName="countryCode" [options]="countries" optionLabel="dialCode"
+                            optionValue="dialCode" [filter]="true" filterBy="name,dialCode,code" placeholder="Code"
+                            class="country-code">
+                            <ng-template #selectedItem let-selected>
+                                @if (selected) {
+                                <span>{{ selected.dialCode }}</span>
+                                }
+                            </ng-template>
+                            <ng-template #item let-country>
+                                <div class="d-flex justify-content-between gap-3">
+                                    <span>{{ country.name }}</span>
+                                    <span class="opacity-75">{{ country.dialCode }}</span>
+                                </div>
+                            </ng-template>
+                        </p-select>
+
+                        <input type="tel" inputmode="numeric" maxlength="10" id="phoneNumber"
+                            formControlName="phoneNumber" placeholder="Enter Phone Number"
+                            class="w-100 rounded-4 p-3" />
+                    </div>
+                    @if (showError('phoneNumber')) {
+                    <small class="text-danger d-block">Enter a validate mobile number</small>
+                    }
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <button type="submit" [disabled]="isSubmitting" (click)="register()"
+                        class="rounded-4 p-2 d-flex align-items-center justify-content-center gap-2">
+                        Register
+                    </button>
+                </div>
+
+                <div class="d-flex justify-content-end my-2">
+                    <div class="d-flex align-items-center gap-2">
+                        Already have an account?
+                        <a routerLink="/" class="text-decoration-underline fw-medium text-reset">Login</a>
+                        <i class="pi pi-angle-double-right"></i>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<p-toast />

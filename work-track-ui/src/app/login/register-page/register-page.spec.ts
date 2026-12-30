@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RegisgterPage } from './regisgter-page';
+import { RegisterPage } from './register-page';
 
-describe('RegisgterPage', () => {
-  let component: RegisgterPage;
-  let fixture: ComponentFixture<RegisgterPage>;
+describe('RegisterPage', () => {
+  let component: RegisterPage;
+  let fixture: ComponentFixture<RegisterPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegisgterPage],
+      imports: [RegisterPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(RegisgterPage);
+    fixture = TestBed.createComponent(RegisterPage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

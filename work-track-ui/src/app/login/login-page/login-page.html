@@ -1,1 +1,71 @@
-<p>login-page works!</p>
+<section class="p-2 d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="register-style p-4 rounded-4">
+        <h3 class="text-center my-5">Login</h3>
+
+        <form [formGroup]="loginForm" novalidate>
+            <div class="d-flex flex-column gap-3">
+                <div>
+                    <label for="emailId" class="mb-1 fw-medium">
+                        Email <span class="text-danger">*</span>
+                    </label>
+                    <input type="email" id="emailId" formControlName="email" placeholder="Enter Email"
+                        autocomplete="username" (keydown)="blockSpace($event)" class="w-100 rounded-4 p-3" />
+                    @if (showError('email')) {
+                    <small class="text-danger d-block">
+                        {{ loginForm.get('email')?.hasError('whitespace')
+                            ? 'Email cannot contain spaces.'
+                            : 'Enter a valid email address.' }}
+                    </small>
+                    }
+                    @if (emailNotRegistered) {
+                    <small class="text-danger d-block" role="alert">
+                        This email is not registered. Please register first.
+                    </small>
+                    }
+                </div>
+
+                <div>
+                    <label for="password" class="mb-1 fw-medium">
+                        Password <span class="text-danger">*</span>
+                    </label>
+                    <p-password formControlName="password" inputId="password" autocomplete="current-password"
+                        [toggleMask]="true" [feedback]="false" (keydown)="blockSpace($event)" fluid>
+                        <ng-template #maskicon>
+                            <i class="pi pi-eye-slash"></i>
+                        </ng-template>
+                        <ng-template #unmaskicon>
+                            <i class="pi pi-eye"></i>
+                        </ng-template>
+                    </p-password>
+                    @if (showError('password')) {
+                    <small class="text-danger d-block">
+                        {{ loginForm.get('password')?.hasError('whitespace')
+                            ? 'Password cannot contain spaces.'
+                            : 'Password is required.' }}
+                    </small>
+                    }
+                </div>
+
+                @if (errorMessage) {
+                <div class="text-danger" role="alert">{{ errorMessage }}</div>
+                }
+
+                <div class="d-flex justify-content-end">
+                    <button type="submit" [disabled]="isSubmitting" (click)="login()"
+                        class="rounded-4 p-2 d-flex align-items-center justify-content-center gap-2">
+                        Login
+                    </button>
+                </div>
+
+                <div class="d-flex justify-content-end my-2">
+                    <div class="d-flex align-items-center gap-2">
+                        Don’t have an account? Please
+                        <a routerLink="/register" class="text-decoration-underline fw-medium text-reset">Register</a>
+                        <i class="pi pi-angle-double-right"></i>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+<p-toast />
